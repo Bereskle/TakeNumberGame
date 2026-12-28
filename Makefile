@@ -1,15 +1,13 @@
+CC      = gcc
+CFLAGS  = -Wall -Wextra -std=c11 -O2
+TARGET  = guess
 
-myprog: main.o utils.o
-    gcc -o myprog main.o utils.o
+all: $(TARGET)
 
-
-main.o: main.c defs.h
-    gcc -c main.c
-
-
-utils.o: utils.c defs.h
-    gcc -c utils.c
-
+$(TARGET): main.c
+	$(CC) $(CFLAGS) -o $@ $<
 
 clean:
-    rm -f myprog *.o
+	rm -f $(TARGET)
+
+.PHONY: all clean
