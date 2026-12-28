@@ -8,39 +8,53 @@
 void Print_Bar(const int *arr){ // Just draw info bar
 	//printf("First: %d \n Second: %d \n", arr[0], arr[1]);
 	for (int i = 0; i<=100; i++){
-		if (i == arr[0]) { printf("%d",arr[0]); continue;}
-		else if (i== arr[1]) {printf("%d",arr[1]); continue;}
+		if (i == arr[0]) { printf("|"); continue;}
+		else if (i== arr[1]) {printf("|"); continue;}
 		if (i>arr[0] && i <arr[1]) if (i%2 == 0) printf("■");
 		if (i<arr[0] || i>arr[1]) if(i%2==0 || i ==0) printf("_");
 		//printf("%d", i);
 	}
+	printf("\n");
+	for (int i = 0; i<=100; i++) {
+		if (i==arr[0]) printf("%d", arr[0]);
+		else if (i== arr[1]) printf("%d", arr[1]);
+		else if (i%2 ==0) printf(" ");
+	}
+}
+
+void clear_stdin(void) { //I stole this from gemini
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {}
 }
 
 
 int main(){
 	CLEAR;
 	srand((unsigned int)time(NULL));
-	printf("Hello, Dear sb! This game is a game where I a choose random number and You trying to take it. Good Luck \n");
+	printf("Hello, Dear sb! This game is a game where I a choose random number and You trying to guess it. Good Luck \n");
 	printf("The number is not more then 100 \n");
-	int rnd = rand()%100, choose = 0;
+	int rnd = rand()%100+1, choose = 0, trying = 0;
 	int mem[] = {0, 100};
 	
 	while (choose != rnd){
 		choose =0;
-		if (scanf("%d", &choose) == 0) { choose = 0; continue;}
+		trying++;
+		if(mem[1]-mem[0]== 1) break;
+		if (scanf("%d", &choose) == 0) { clear_stdin(); continue;}
 		CLEAR;
 		if (choose > rnd) {
-			printf("Your number is more \n");
-			mem[1] = choose;
+			printf("Your number is more. Trying № %d \n", trying);
+			if(choose < mem[1]) mem[1] = choose;
 		}
 		if(choose < rnd) {
-			mem[0] = choose;
-			printf("Your number is lesser \n");
+			if (choose > mem[0]) mem[0] = choose;
+			printf("Your number is lesser. Trying № %d \n", trying);
 		}
 		Print_Bar(mem);
 		printf("\n");
 
 	}
 	CLEAR;
-	printf("You win. It was: %d", rnd);
+	printf("You win. It was: %d\n Amount of attempts: %d", rnd, trying);
+	return 0;
 }
